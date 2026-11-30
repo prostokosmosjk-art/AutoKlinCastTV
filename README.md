@@ -20,9 +20,14 @@
 
 ## Скачать
 
-[Все выпуски (Releases)](https://github.com/prostokosmosjk-art/AutoKlinCastTV/releases)
+| Приложение | Версия | Загрузка |
+| --- | --- | --- |
+| Клиент для смартфона | 1.03 | [Скачать APK](https://raw.githubusercontent.com/prostokosmosjk-art/AutoKlinCastTV/main/AutoKlinCastTV_1.03.apk) |
+| Сервер для Android TV | 1.05 | Встроен в клиент; отдельный APK пока не опубликован |
 
-APK клиента и сервера публикуются в разделе Releases. При автоматической установке через ADB отдельно скачивать сервер не требуется: он встроен в клиент.
+Сервер можно установить автоматически через ADB или извлечь его APK из клиента для ручной установки на телевизор.
+
+[Раздел Releases](https://github.com/prostokosmosjk-art/AutoKlinCastTV/releases) — для будущих выпусков.
 
 ## Подключение
 
