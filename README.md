@@ -2,6 +2,17 @@
 
 Беспроводная трансляция экрана смартфона со звуком на Android TV и ТВ-приставки, обратная трансляция, дистанционное управление и мультимедиа. Прямое подключение по локальной сети без Miracast, Chromecast и облачных сервисов.
 
+## 📥 Скачать
+
+| Приложение | Версия | Загрузка |
+| --- | --- | --- |
+| Клиент для смартфона | 1.03 | **[Скачать APK]**(https://raw.githubusercontent.com/prostokosmosjk-art/AutoKlinCastTV/main/AutoKlinCastTV_1.03.apk) |
+| Сервер для Android TV | 1.05 | **[Скачать APK]**(https://raw.githubusercontent.com/prostokosmosjk-art/AutoKlinCastTV/main/AutoKlinTVServer_1.05.apk) |
+
+Сервер уже встроен в клиент. При автоматической установке через ADB отдельно скачивать его не требуется. Для ручной установки на телевизор используйте отдельный APK сервера.
+
+[Раздел Releases](https://github.com/prostokosmosjk-art/AutoKlinCastTV/releases) — для будущих выпусков.
+
 ## Клиент и сервер
 
 | Приложение | Версия | Назначение |
@@ -17,17 +28,6 @@
 - Виртуальный пульт, клавиатура, мышь и тачпад.
 - Передача мультимедиа.
 - Защищённое сопряжение, подключение через ADB или напрямую к серверу.
-
-## Скачать
-
-| Приложение | Версия | Загрузка |
-| --- | --- | --- |
-| Клиент для смартфона | 1.03 | [Скачать APK](https://raw.githubusercontent.com/prostokosmosjk-art/AutoKlinCastTV/main/AutoKlinCastTV_1.03.apk) |
-| Сервер для Android TV | 1.05 | [Скачать APK](https://raw.githubusercontent.com/prostokosmosjk-art/AutoKlinCastTV/main/AutoKlinTVServer_1.05.apk) |
-
-Сервер уже встроен в клиент. При автоматической установке через ADB отдельно скачивать его не требуется. Для ручной установки на телевизор используйте отдельный APK сервера.
-
-[Раздел Releases](https://github.com/prostokosmosjk-art/AutoKlinCastTV/releases) — для будущих выпусков.
 
 ## Подключение
 
