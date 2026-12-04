@@ -1,0 +1,29 @@
+name: Publish AutoKlinCastTV v1.05
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1.05.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify and publish release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.05 >/dev/null 2>&1; then
+            echo "Release already exists; no changes made."
+            exit 0
+          fi
+          mkdir -p assets
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/AutoKlinCastTV_1.05.apk?ref=$GITHUB_SHA" > assets/AutoKlinCastTV_1.05.apk
+          test "$(git hash-object assets/AutoKlinCastTV_1.05.apk)" = 465e80ea084eeebd3442ce1ff4793f36d8f16387
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/AutoKlinTVServer_1.05.apk?ref=$GITHUB_SHA" > assets/AutoKlinTVServer_1.05.apk
+          test "$(git hash-object assets/AutoKlinTVServer_1.05.apk)" = 6fcab0f678d5fe9b091588ff598e6e93f68a17d2
+          gh release create v1.05 assets/AutoKlinCastTV_1.05.apk assets/AutoKlinTVServer_1.05.apk --target "$GITHUB_SHA" --title "АвтоКлин Cast TV 1.05" --notes "Клиент для смартфона и TV Server 1.05. Трансляция экрана и звука, дистанционное управление, переработанные пульты и экспериментальная аэромышь. Разработчик: JKOnly." --latest
