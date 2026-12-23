@@ -1,0 +1,35 @@
+name: Publish 1.06 release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.06.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s archive/AutoKlinCastTV_1.06.apk
+          test -s archive/AutoKlinTVServer_1.06.apk
+          cat > /tmp/notes.md <<'EOF'
+          - Улучшена синхронизация изображения и звука.
+          - Добавлено автоматическое восстановление захвата звука при сбоях.
+          - Улучшена стабильность передачи звука, добавлены предупреждения об отсутствии звука и разрешений.
+          - Улучшено отображение состояния трансляции; кнопка остановки выделена красным.
+          - Расширены диагностические журналы.
+          - Встроенный TV Server обновлён до 1.06; добавлена автоматическая ресинхронизация звука.
+          Android 8.0+. Разработчик: JKOnly.
+          https://4pda.to/forum/index.php?showtopic=1130750&view=findpost&p=146645859
+          EOF
+          if gh release view v1.06 >/dev/null 2>&1; then
+            gh release upload v1.06 archive/AutoKlinCastTV_1.06.apk archive/AutoKlinTVServer_1.06.apk
+          else
+            gh release create v1.06 archive/AutoKlinCastTV_1.06.apk archive/AutoKlinTVServer_1.06.apk --title 'АвтоКлин Cast TV 1.06' --notes-file /tmp/notes.md --target "$GITHUB_SHA"
+          fi
